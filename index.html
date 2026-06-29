@@ -577,7 +577,7 @@ function selectStudent(s) {
   const branch  = getBranch(s['Emp No']);
   const age     = calcAge(s.DOB);
   const next    = daysUntilBirthday(s.DOB);
-  const isToday = next === 'Today! 🎉';
+  const isToday = next === 'Today! ';
 
   document.getElementById('result').innerHTML = `
     <div class="result-card" style="${isToday ? 'border-color:rgba(251,191,36,0.4);' : ''}">
@@ -604,7 +604,7 @@ function selectStudent(s) {
           <div class="stat-value">${next}</div>
         </div>
       </div>
-      ${isToday ? '<div style="text-align:center;margin-top:14px;font-size:24px;letter-spacing:4px;">🎂 🎉 🎈 Happy Birthday! 🎈 🎉 🎂</div>' : ''}
+      ${isToday ? '<div style="text-align:center;margin-top:14px;font-size:24px;letter-spacing:4px;">Happy Birthday!</div>' : ''}
     </div>`;
 
   if (isToday) spawnConfetti();
@@ -621,7 +621,7 @@ function checkBirthday() {
   el.style.display = 'block'; div.style.display = 'block';
   el.innerHTML = `
     <div class="bday-header">
-      <div class="bday-icon-wrap">🎂</div>
+      <div class="bday-icon-wrap"></div>
       <div>
         <div class="bday-title">Today's Birthdays</div>
         <div class="bday-subtitle">${bday.length} student${bday.length>1?'s':''} celebrating today</div>
@@ -636,7 +636,7 @@ function checkBirthday() {
             <div class="bday-name">${toCapCase(s.Name)}</div>
             <div class="bday-roll">${s['Emp No']}</div>
           </div>
-          <div class="confetti-badge">🎉</div>
+          <div class="confetti-badge"></div>
         </div>`;
       }).join('')}
     </div>`;
